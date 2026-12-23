@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lakewatch"
+version = "0.1.0"
+description = "Measure Himalayan glacial lakes from free satellite images"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Abhinandan Rajbhandari" }]
+dependencies = ["matplotlib>=3.9", "numpy>=2", "pandas>=2.2", "pyproj>=3.6", "rasterio>=1.4", "scipy>=1.13"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 92
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
